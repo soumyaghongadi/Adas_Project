@@ -1,0 +1,284 @@
+/*@!Encoding:1252*/
+includes
+{
+  
+}
+
+variables
+{
+  message BCMMessage b;
+  message GWMMessage g;
+  msTimer t1;
+  msTimer t2;
+ 
+  int count=0;
+  
+}
+
+//on sysvar Indicator::Sys_BCM
+//{
+//  b.BCM_Signal=@Indicator::Sys_BCM;
+//  output(b);
+//}
+/*on start on key examples*/
+//on start
+//{
+//  b.BCM_Signal=0x0;
+//  output(b);
+//
+//on key 'k'
+//{
+//  b.BCM_Signal=0x02;
+//  output(b);
+//}
+//on key 'm'
+//{
+//  b.BCM_Signal=0x0;
+//  output(b);
+//}
+//on key *
+//{
+//  b.BCM_Signal=0x1;
+//  output(b);
+//}
+//on key 'm'
+//{
+//  b.BCM_Signal=0x0;
+//  output(b);
+//}
+
+/*programs on on timer and set timer*/
+
+//on start
+//{
+//  setTimer(t1,300);
+//}
+//on timer t1
+//{
+//  b.BCM_Signal=0x1;
+//  output(b);
+//}
+
+//on key 'k'
+//{
+//  setTimer(t1,5000);
+//}
+//
+//on timer t1
+//{
+//  b.BCM_Signal=0x02;
+//  output(b);
+//}
+
+//on key 'k'
+//{
+//  setTimer(t1,3000);
+//}
+//on timer t1
+//{
+//  b.BCM_Signal=0x2;
+//  output(b);
+//}
+//on key 'o'
+//{
+//  setTimer(t2,3000);
+//  
+//}
+//on timer t2
+//{
+//  b.BCM_Signal=0x0;
+//  output(b);
+//}
+
+/*programs on periodicity*/
+//on start
+//{
+//  setTimer(t1,1000);
+//}
+//on timer t1
+//{
+//  b.BCM_Signal=0x03;
+//  output(b);
+//  setTimer(t1,1000);
+//}
+
+//on key 'k'
+//{
+//  setTimer(t1,300);
+//}
+//on timer t1
+//{
+//  b.BCM_Signal=0x02;
+//  output(b);
+//  setTimer(t1,500);
+//}
+//
+//on key *
+//{
+//  setTimer(t1,300);
+//}
+//on timer t1
+//{
+//  b.BCM_Signal=0x01;
+//  output(b);
+//  setTimer(t1,300);
+//}
+//on key 'b'
+//{
+//  setTimer(t2,2000);
+//}
+//on timer t2
+//{
+//  cancelTimer(t1);
+//  b.BCM_Signal=0x0;
+//  output(b);
+//}
+
+/*implement a blink indicator*/
+//
+//on key 'k'
+//{
+//  setTimer(t1,500);
+//}
+//on timer t1
+//{
+//  b.BCM_Signal=!(b.BCM_Signal);
+//  output(b);
+//  setTimer(t1,500);
+//  
+//}
+//on key 'c'
+//{
+//  cancelTimer(t1);
+//  b.BCM_Signal=0x0;
+//  output(b);
+//}
+
+/*if i press key b led shall blink for every 500ms only for 5 times*/
+//on key 'b'
+//{
+//  setTimer(t1,500);
+//}
+//on timer t1
+//{
+//  if(count<=10)
+//  {
+//    b.BCM_Signal=!(b.BCM_Signal);
+//    output(b);
+//    count++;
+//    setTimer(t1,500);
+//  }
+//}
+
+/*capgemini interview question*/
+//on start
+//{
+//  setTimer(t1,1);
+//}
+//on timer t1
+//{
+//  if (count<=300000)
+//  {
+//    b.BCM_Signal=!(b.BCM_Signal);
+//    output(b);
+//    count++;
+//    setTimer(t1,1);
+//  }
+//}
+//    
+
+/*aptiv interview question*/
+//on start
+//{
+//  setTimer(t1,50);
+//}
+//on timer t1
+//{
+//  if (count<=30)
+//  {
+//    output(b);
+//    write("BSWMessage");
+//    count++;
+//    setTimer(t1,50);
+//  }
+//  else
+//  {
+//    setTimer(t2,100);
+//  }
+//}
+//on timer t2
+//{
+//  if(count<=80)
+//  {
+//    output(g);
+//    write("GWMMessage");
+//    count++;
+//    setTimer(t2,100);
+//  }
+//  else
+//  {
+//    count=1;
+//    setTimer(t1,50);
+//  }
+//}
+
+/*KPIT interview question*/
+//on key 'k'
+//{
+//  b.BCM_Signal=0x1;
+//  output(b);
+//}
+//on sysvar Indicator::Sys_BCM
+//{
+//  if(b.BCM_Signal==0x1)
+//  {
+//    setTimer(t1,5000);
+//  }
+//  else
+//  {
+//     cancelTimer(t1);
+//    cancelTimer(t2);
+//    b.BCM_Signal=0x1;
+//    output(b);
+//   
+//  }
+//}
+//on timer t1
+//  {
+//    b.BCM_Signal=0x00;
+//    output(b);
+//    setTimer(t2,10000);
+//  }
+//on timer t2
+//  {
+//    b.BCM_Signal=0x01;
+//    output(b);
+//    setTimer(t1,5000);
+//}
+//
+
+/*jacks interview question*/
+on key 'j'
+{
+ setTimer(t1,1000);
+}
+on timer t1
+{
+  if(count<99)
+  {
+    output(b);
+    write("BCMessage");
+    
+    count=count+10;
+    write("count=%d",count);
+    setTimer(t1,1000);
+  }
+    else
+    {
+      count=0;
+      write("count=%d",count);
+      cancelTimer(t1);
+    }
+    
+  
+}

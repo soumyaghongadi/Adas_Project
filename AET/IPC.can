@@ -1,0 +1,31 @@
+/*@!Encoding:1252*/
+includes
+{
+  
+}
+
+variables
+{
+  
+}
+on message BCMMessage
+{
+  if(this.BCM_Signal==0x1)
+  {
+  @Indicator::Sys_RED=0x01;
+  }
+  else if(this.BCM_Signal==0x2)
+  {
+  @Indicator::Sys_Orange=0x02;
+  }
+  else if(this.BCM_Signal==0x3)
+  {
+  @Indicator::Sys_Yellow=0x03;
+  }
+  else
+  {
+  @Indicator::Sys_RED=0x00;
+  @Indicator::Sys_Orange=0x00;
+  @Indicator::Sys_Yellow=0x00;
+  }
+}
